@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Blockstudio Admin</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1d1d1d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Pixelify+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--grass:#5fa23a;--grass-d:#3f7a25;--grass-l:#8bd05e;--cream:#f6ecd8;--px:"Pixelify Sans",ui-monospace,Menlo,monospace;--body:"Figtree",system-ui,sans-serif}
+body{margin:0;min-height:100vh;font:16px/1.5 var(--body);color:var(--cream);background:#1a120c}
+a{color:inherit}
+#gate{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(#8fc3e3 0,#cfe8f3 40%,#4d3322 40%)}
+#gate.hidden{display:none}
+.gate-box{width:min(420px,100%);padding:28px 24px;background:rgba(24,14,8,.92);border:4px solid #1c1008;box-shadow:8px 8px 0 rgba(0,0,0,.4)}
+.gate-box h1{margin:0 0 6px;font:700 28px/1.1 var(--px)}
+.gate-box .sub{margin:0 0 18px;color:#efe2cb}
+.gate-box .who{font:600 18px/1.2 var(--px);margin:0 0 8px}
+.gate-box .hint{font-size:13px;color:#cfc3ad;margin:12px 0 0}
+.btn{display:inline-block;font:600 18px/1 var(--px);color:#fff;text-decoration:none;text-shadow:2px 2px 0 rgba(0,0,0,.35);padding:12px 22px;background:var(--grass);border:3px solid #1c2b12;cursor:pointer;box-shadow:inset -3px -3px 0 var(--grass-d),inset 3px 3px 0 var(--grass-l),4px 4px 0 #1c2b12}
+.btn:hover{background:#6bb544}
+.btn.grey{background:#8a8d91;border-color:#1d1f22;box-shadow:inset -3px -3px 0 #5d6065,inset 3px 3px 0 #b4b7bb,4px 4px 0 #1d1f22}
+.btn.danger{background:#a33;border-color:#4a1515;box-shadow:inset -3px -3px 0 #7a2222,inset 3px 3px 0 #c55,4px 4px 0 #4a1515}
+.btn.sm{font-size:14px;padding:8px 14px}
+.btn.block{width:100%;text-align:center;margin-top:14px}
+#app{display:none;min-height:100vh}
+#app.open{display:block}
+.top{background:#0e0a07;border-bottom:4px solid #1c1008;padding:14px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.top .brand{font:700 22px/1 var(--px)}
+.top .sp{flex:1}
+.top .userpill{font:600 13px/1 var(--px);color:#cfc3ad;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{font:600 14px/1 var(--px);padding:10px 14px;background:#3a332c;color:#efe2cb;border:3px solid #1c1008;cursor:pointer}
+.tabs button.on{background:var(--grass);color:#fff;border-color:#1c2b12}
+.wrap{max-width:960px;margin:0 auto;padding:28px 20px 60px}
+h2{margin:0 0 8px;font:600 28px/1.15 var(--px)}
+.lede{margin:0 0 24px;color:#cfc3ad}
+.panel{background:rgba(0,0,0,.35);border:3px solid rgba(0,0,0,.5);padding:20px;margin-bottom:20px}
+.panel h3{margin:0 0 14px;font:600 18px/1 var(--px)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{margin:0}
+label.field{display:block;margin:0 0 12px}
+label.field span{display:block;margin-bottom:5px;font:600 13px/1 var(--px);color:#cfc3ad}
+label.field input,label.field textarea,label.field select{width:100%;padding:10px;background:#111;color:#fff;border:2px solid #555;font:15px/1.4 var(--body)}
+label.field textarea{min-height:90px;resize:vertical}
+.list{display:flex;flex-direction:column;gap:12px}
+.card{background:rgba(0,0,0,.4);border:2px solid #333;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+.card .body{flex:1;min-width:0}
+.card .body strong{display:block;font:600 16px/1.2 var(--px);margin-bottom:4px}
+.card .body .meta{font-size:13px;color:#a99;margin-bottom:6px}
+.card .body p{margin:0;font-size:14px;color:#ddd;white-space:pre-wrap}
+.card .acts{display:flex;flex-direction:column;gap:6px;flex-shrink:0}
+.empty{padding:24px;text-align:center;color:#888;border:2px dashed #444}
+.hint{font-size:13px;color:#a99;margin:8px 0 0}
+.toggle{display:flex;align-items:center;gap:10px;margin:12px 0}
+.toggle input{width:18px;height:18px;accent-color:var(--grass)}
+.sec{display:none}.sec.on{display:block}
+.export-box{margin-top:16px;padding:12px;background:#111;border:2px solid #333;font:13px/1.4 ui-monospace,monospace;color:#9c9;word-break:break-all;max-height:120px;overflow:auto}
+.admin-list{list-style:none;margin:0;padding:0}
+.admin-list li{padding:10px 0;border-top:1px solid #333;font-weight:600;word-break:break-all}
+.admin-list li .you{margin-left:8px;font-size:12px;color:#8bd05e}
+</style>
+</head><body>
+<div id="gate">
+  <div class="gate-box">
+    <h1 id="gateTitle">Admin</h1>
+    <p class="sub" id="gateSub">Sign in with an allowed Blockstudio account.</p>
+    <div id="gateState"></div>
+    <p class="hint">Use the account button (bottom-left) to log in.</p>
+  </div>
+</div>
+<div id="app">
+  <div class="top">
+    <div class="brand">Blockstudio Admin</div>
+    <div class="tabs">
+      <button type="button" class="on" data-tab="news">News</button>
+      <button type="button" data-tab="events">Events</button>
+      <button type="button" data-tab="settings">Settings</button>
+    </div>
+    <div class="sp"></div>
+    <div class="userpill" id="userPill"></div>
+    <a class="btn sm grey" href="index.html">View site</a>
+  </div>
+  <div class="wrap">
+    <section class="sec on" id="sec-news">
+      <h2>News</h2>
+      <p class="lede">Posts shown on the home page under News.</p>
+      <div class="panel">
+        <h3 id="newsFormTitle">Add news post</h3>
+        <input type="hidden" id="newsId">
+        <label class="field"><span>Title</span><input id="nTitle" maxlength="80"></label>
+        <label class="field"><span>Date label</span><input id="nDate" maxlength="24" placeholder="Dec 2026"></label>
+        <label class="field"><span>Body</span><textarea id="nBody"></textarea></label>
+        <label class="field"><span>Link text (optional)</span><input id="nLinkText" maxlength="40"></label>
+        <label class="field"><span>Link URL (optional)</span><input id="nLinkUrl" maxlength="200"></label>
+        <label class="field"><span>Picture style</span>
+          <select id="nStyle"><option value="">Day sky</option><option value="night">Night</option><option value="stone">Stone</option></select>
+        </label>
+        <label class="field"><span>Image URL (optional)</span><input id="nImage" maxlength="300"></label>
+        <div class="row">
+          <button type="button" class="btn" id="newsSave">Save post</button>
+          <button type="button" class="btn grey sm" id="newsCancel" hidden>Cancel edit</button>
+        </div>
+      </div>
+      <div class="list" id="newsList"></div>
+    </section>
+    <section class="sec" id="sec-events">
+      <h2>Events</h2>
+      <p class="lede">Competitions and deadlines.</p>
+      <div class="panel">
+        <h3 id="evFormTitle">Add event</h3>
+        <input type="hidden" id="evId">
+        <label class="field"><span>Title</span><input id="eTitle" maxlength="80"></label>
+        <label class="field"><span>Deadline / date line</span><input id="eWhen" maxlength="80"></label>
+        <label class="field"><span>Description</span><textarea id="eBody"></textarea></label>
+        <label class="field"><span>Steps (one per line)</span><textarea id="eSteps"></textarea></label>
+        <label class="field"><span>Button text</span><input id="eCta" maxlength="40"></label>
+        <label class="field"><span>Button link</span><input id="eCtaUrl" maxlength="200"></label>
+        <label class="field"><span>Contact (optional)</span><input id="eContact" maxlength="80"></label>
+        <div class="row">
+          <button type="button" class="btn" id="evSave">Save event</button>
+          <button type="button" class="btn grey sm" id="evCancel" hidden>Cancel edit</button>
+        </div>
+      </div>
+      <div class="list" id="evList"></div>
+    </section>
+    <section class="sec" id="sec-settings">
+      <h2>Settings</h2>
+      <div class="panel">
+        <h3>Allowed admin accounts</h3>
+        <p class="hint">Only these emails can open admin.</p>
+        <ul class="admin-list" id="adminList"></ul>
+      </div>
+      <div class="panel">
+        <h3>Publish content</h3>
+        <p class="hint">Download content.js and upload next to index.html.</p>
+        <div class="row">
+          <button type="button" class="btn" id="exportContent">Download content.js</button>
+          <button type="button" class="btn grey sm" id="importContent">Import…</button>
+          <input type="file" id="importFile" accept=".js,.json" hidden>
+        </div>
+        <div class="export-box" id="exportPreview" hidden></div>
+      </div>
+    </section>
+  </div>
+</div>
+<script src="account.js" defer></script>
+<script>
+(function () {
+  var ADMIN_EMAILS = ["theodore.ednell@utb.dalsed.se","kenethoanim@gmail.com"];
+  var KEYS = { content: "bs_content" };
+  function $(id){return document.getElementById(id)}
+  function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+  function normEmail(e){return String(e||"").trim().toLowerCase()}
+  function isAdmin(user){if(!user||!user.email)return false;return ADMIN_EMAILS.map(normEmail).indexOf(normEmail(user.email))!==-1}
+  function loadContent(){
+    try{var raw=localStorage.getItem(KEYS.content);if(raw)return JSON.parse(raw)}catch(e){}
+    return {news:[],events:[]};
+  }
+  function saveContent(c){localStorage.setItem(KEYS.content,JSON.stringify(c))}
+  var content=loadContent();
+  var currentUser=null;
+
+  function showGate(kind,user){
+    $("gate").classList.remove("hidden");$("app").classList.remove("open");
+    var box=$("gateState");
+    if(kind==="loading"){$("gateTitle").textContent="Admin";$("gateSub").textContent="Checking account…";box.innerHTML="";return}
+    if(kind==="login"){
+      $("gateTitle").textContent="Admin";$("gateSub").textContent="Sign in with an allowed Blockstudio account.";
+      box.innerHTML='<button type="button" class="btn block" id="openAccount">Open account</button>';
+      $("openAccount").onclick=function(){var b=document.getElementById("bsAccBtn");if(b)b.click()};
+      return;
+    }
+    $("gateTitle").textContent="No access";$("gateSub").textContent="This account is not allowed to open admin.";
+    box.innerHTML='<p class="who">'+(user.username||"")+'</p><p class="sub" style="margin:0 0 12px">'+(user.email||"")+'</p><p class="hint">Allowed: theodore.ednell@utb.dalsed.se and kenethoanim@gmail.com</p>';
+  }
+  function openApp(user){
+    currentUser=user;$("gate").classList.add("hidden");$("app").classList.add("open");
+    $("userPill").textContent=(user.username||"")+" · "+(user.email||"");
+    renderNews();renderEvents();renderAdminList();
+  }
+  function evaluate(user){
+    currentUser=user||null;
+    if(!user){showGate("login");return}
+    if(isAdmin(user))openApp(user);else showGate("denied",user);
+  }
+  function waitForAccount(tries){
+    showGate("loading");tries=tries||0;
+    if(window.BlockstudioAccount){evaluate(window.BlockstudioAccount.user);return}
+    if(tries>40){showGate("login");return}
+    setTimeout(function(){waitForAccount(tries+1)},50);
+  }
+  window.addEventListener("blockstudio:auth",function(e){evaluate(e.detail||null)});
+  waitForAccount();
+
+  document.querySelectorAll(".tabs button").forEach(function(b){
+    b.onclick=function(){
+      document.querySelectorAll(".tabs button").forEach(function(x){x.classList.toggle("on",x===b)});
+      document.querySelectorAll(".sec").forEach(function(s){s.classList.toggle("on",s.id==="sec-"+b.dataset.tab)});
+    };
+  });
+  function renderAdminList(){
+    var me=currentUser?normEmail(currentUser.email):"";
+    $("adminList").innerHTML=ADMIN_EMAILS.map(function(email){
+      return "<li>"+email+(normEmail(email)===me?'<span class="you">you</span>':"")+"</li>";
+    }).join("");
+  }
+
+  function renderNews(){
+    var box=$("newsList");box.innerHTML="";
+    if(!content.news.length){box.innerHTML='<div class="empty">No news posts yet.</div>';return}
+    content.news.forEach(function(n,i){
+      var card=document.createElement("div");card.className="card";
+      card.innerHTML='<div class="body"><strong></strong><div class="meta"></div><p></p></div><div class="acts"><button type="button" class="btn sm grey" data-act="up">↑</button><button type="button" class="btn sm grey" data-act="down">↓</button><button type="button" class="btn sm" data-act="edit">Edit</button><button type="button" class="btn sm danger" data-act="del">Delete</button></div>';
+      card.querySelector("strong").textContent=n.title;
+      card.querySelector(".meta").textContent=n.date||"";
+      card.querySelector("p").textContent=n.body||"";
+      card.querySelector('[data-act="edit"]').onclick=function(){editNews(n)};
+      card.querySelector('[data-act="del"]').onclick=function(){if(!confirm("Delete?"))return;content.news=content.news.filter(function(x){return x.id!==n.id});saveContent(content);renderNews()};
+      card.querySelector('[data-act="up"]').onclick=function(){if(i===0)return;var t=content.news[i-1];content.news[i-1]=content.news[i];content.news[i]=t;saveContent(content);renderNews()};
+      card.querySelector('[data-act="down"]').onclick=function(){if(i>=content.news.length-1)return;var t=content.news[i+1];content.news[i+1]=content.news[i];content.news[i]=t;saveContent(content);renderNews()};
+      box.appendChild(card);
+    });
+  }
+  function clearNewsForm(){$("newsId").value="";$("nTitle").value="";$("nDate").value="";$("nBody").value="";$("nLinkText").value="";$("nLinkUrl").value="";$("nStyle").value="";$("nImage").value="";$("newsFormTitle").textContent="Add news post";$("newsCancel").hidden=true}
+  function editNews(n){$("newsId").value=n.id;$("nTitle").value=n.title;$("nDate").value=n.date||"";$("nBody").value=n.body||"";$("nLinkText").value=n.linkText||"";$("nLinkUrl").value=n.linkUrl||"";$("nStyle").value=n.style||"";$("nImage").value=n.image||"";$("newsFormTitle").textContent="Edit news post";$("newsCancel").hidden=false}
+  $("newsCancel").onclick=clearNewsForm;
+  $("newsSave").onclick=function(){
+    var title=$("nTitle").value.trim();if(!title){alert("Title is required.");return}
+    var item={id:$("newsId").value||uid(),title:title,date:$("nDate").value.trim()||"Soon",body:$("nBody").value.trim(),linkText:$("nLinkText").value.trim(),linkUrl:$("nLinkUrl").value.trim(),style:$("nStyle").value,image:$("nImage").value.trim()};
+    var idx=content.news.findIndex(function(x){return x.id===item.id});
+    if(idx>=0)content.news[idx]=item;else content.news.unshift(item);
+    saveContent(content);clearNewsForm();renderNews();
+  };
+
+  function renderEvents(){
+    var box=$("evList");box.innerHTML="";
+    if(!content.events.length){box.innerHTML='<div class="empty">No events yet.</div>';return}
+    content.events.forEach(function(e,i){
+      var card=document.createElement("div");card.className="card";
+      card.innerHTML='<div class="body"><strong></strong><div class="meta"></div><p></p></div><div class="acts"><button type="button" class="btn sm grey" data-act="up">↑</button><button type="button" class="btn sm grey" data-act="down">↓</button><button type="button" class="btn sm" data-act="edit">Edit</button><button type="button" class="btn sm danger" data-act="del">Delete</button></div>';
+      card.querySelector("strong").textContent=e.title;
+      card.querySelector(".meta").textContent=e.when||"";
+      card.querySelector("p").textContent=e.body||"";
+      card.querySelector('[data-act="edit"]').onclick=function(){editEvent(e)};
+      card.querySelector('[data-act="del"]').onclick=function(){if(!confirm("Delete?"))return;content.events=content.events.filter(function(x){return x.id!==e.id});saveContent(content);renderEvents()};
+      card.querySelector('[data-act="up"]').onclick=function(){if(i===0)return;var t=content.events[i-1];content.events[i-1]=content.events[i];content.events[i]=t;saveContent(content);renderEvents()};
+      card.querySelector('[data-act="down"]').onclick=function(){if(i>=content.events.length-1)return;var t=content.events[i+1];content.events[i+1]=content.events[i];content.events[i]=t;saveContent(content);renderEvents()};
+      box.appendChild(card);
+    });
+  }
+  function clearEvForm(){$("evId").value="";$("eTitle").value="";$("eWhen").value="";$("eBody").value="";$("eSteps").value="";$("eCta").value="";$("eCtaUrl").value="";$("eContact").value="";$("evFormTitle").textContent="Add event";$("evCancel").hidden=true}
+  function editEvent(e){$("evId").value=e.id;$("eTitle").value=e.title;$("eWhen").value=e.when||"";$("eBody").value=e.body||"";$("eSteps").value=e.steps||"";$("eCta").value=e.cta||"";$("eCtaUrl").value=e.ctaUrl||"";$("eContact").value=e.contact||"";$("evFormTitle").textContent="Edit event";$("evCancel").hidden=false}
+  $("evCancel").onclick=clearEvForm;
+  $("evSave").onclick=function(){
+    var title=$("eTitle").value.trim();if(!title){alert("Title is required.");return}
+    var item={id:$("evId").value||uid(),title:title,when:$("eWhen").value.trim(),body:$("eBody").value.trim(),steps:$("eSteps").value.trim(),cta:$("eCta").value.trim(),ctaUrl:$("eCtaUrl").value.trim(),contact:$("eContact").value.trim()};
+    var idx=content.events.findIndex(function(x){return x.id===item.id});
+    if(idx>=0)content.events[idx]=item;else content.events.unshift(item);
+    saveContent(content);clearEvForm();renderEvents();
+  };
+
+  $("exportContent").onclick=function(){
+    var payload="window.BS_CONTENT = "+JSON.stringify(content,null,2)+";\n";
+    var blob=new Blob([payload],{type:"application/javascript"});
+    var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="content.js";a.click();URL.revokeObjectURL(a.href);
+    $("exportPreview").hidden=false;$("exportPreview").textContent=payload.slice(0,400)+(payload.length>400?"…":"");
+  };
+  $("importContent").onclick=function(){$("importFile").click()};
+  $("importFile").onchange=function(){
+    var f=$("importFile").files&&$("importFile").files[0];if(!f)return;
+    var reader=new FileReader();
+    reader.onload=function(){
+      try{
+        var text=String(reader.result),data;
+        if(text.trim().charAt(0)==="{")data=JSON.parse(text);
+        else{var m=text.match(/window\.BS_CONTENT\s*=\s*(\{[\s\S]*\})\s*;?\s*$/);if(!m)throw new Error("Not content.js");data=JSON.parse(m[1])}
+        if(!data.news)data.news=[];if(!data.events)data.events=[];
+        content=data;saveContent(content);renderNews();renderEvents();
+        alert("Imported.");
+      }catch(err){alert("Could not import: "+(err.message||err))}
+      $("importFile").value="";
+    };
+    reader.readAsText(f);
+  };
+})();
+</script>
+</body></html>

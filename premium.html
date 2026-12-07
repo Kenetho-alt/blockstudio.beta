@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Blockstudio Premium</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Blockstudio Premium is coming soon. The editor stays free.">
+<meta name="theme-color" content="#8fc3e3">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACWElEQVR42l2SP2/aYBDGf9jGcf6BHaLgVkI1VB0rEGyRkFCzsGTsUnXga3SolKWfKFOHSkiRKnWJgKaVKsVgiSq22wQbCsEYCB2oLdKb7r177u557t5E4/3xangXICUFwmCBdrTD8C4gnVGYjEIAkrKIrIiEwZLd1BY/rz20ox3m4RIB4GH5wG5KRhAFkrKE8nUKwHg4Qz1cAwFm0wXzcIGsRA0XCJNRyM73GUlZIvwHABjeBajm+p2URSajkPThNrOmx3g4I6oTi3L6LFM8Yfj5iq3BA/epBJK7QPq1bnSbmKNcBcwORPjyB0PXmNsBgj3H0DWEajHPvntJtZinUa+w1ZlSLeYxdA1D19B6a/rb3wIyxRMAqsU8kUl918dyPHJZFdMeYOgaAJbjxaA41v7Evq7Rd30MXaNWKpD4+OHtqtnqxuBU+ZTR5TkAtVIBgGar+8jPZVX6rk8uqyLmMntnEdjQNe5vfpDeUxhNAizHY7la0TFt9ncVvPGU0SRgNAnIZVUAhMhptrqY9oC+68dsLMej7/qx5s3cRbtH3/XXO8hlVS7avUfJTe2bhf9LETYXVSsVYimNeoVcVsVyvDhuOR6mPcC0B6TKp/RdH/HNq5dn0YTlaoU3nlJ+8ZRmq0t6T2GiV5DGN3jjKUIiQce0eaZr/L7uYDkeiXevj1eW41Et5uPNAjx/csDmdf63SIoQfYyIRfc2pO/6mPYgbhbJiP5GrVSIpQjRTSNQcnkfb/+i3aNWKtCoV2i2uvE1NplJkdOoVx5NTZVPMS7PMe1BDN6UGA39C1IuRUmN/3bLAAAAAElFTkSuQmCC">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Pixelify+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{
+  --ink:#10222d;--sky:#cfe8f3;--grass:#5fa23a;--grass-d:#3f7a25;--grass-l:#8bd05e;
+  --dirt:#4d3322;--cream:#f6ecd8;--tan:#d9c7ab;--stone:#3a3d42;--bed:#17181a;
+  --t-grass:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAC2ElEQVR42jXSW27bRgBA0cshh48hKYp61ZaDFI5/nOSzQLuRbqO7LdwUDVI5sB3HkixR4nPI4fQj6F3CwXV+/+MXu77Jefx8oGt6AKTv0lQ9QeShJgGDNnTNwDhaHAfyVcz9pz35UiFwHO7/2hEojyjxiScBTdWTzSN0Zzh8r4gnPtNlRBB6XH9cUuxq0jzEWosXKo9BG/ZPJZ50EZ6D9F10ZwiVxHUddGuQgUu2iPjy55am1Ejf5ep2jvft34IwlgRKEkQeZhiRvstxW5NMA8qiQ5QaP/CQgYuUAjcLyBaKzd0OcXmdYa1lsU6oTh3ZQhFnAX7oMZkrrj8uaKuetu6JEp/pUtHWPYfvFVHi4/WdIclCvn7as76Z8rwpSKYBgZI0Z8328czsIqGre3ZPZ3QzECU+rhR4nsA77mryVczluynnQ4dKJdWpw5MuZTvguoK27lm/m9J3hmJXk0xDmlIzaINQiU9ZdAzaMJqRcYRBj2TzCNcVqInP6k3K05cjz5sCO1qG3nA+tGSLCC+dRehmYDKLCJTEcRzaqkcGLuksJM1Dem0ww4hKJW09INyB/KeYb5sCryk1ZdExXUYcX2qstaR5yDhajtuasujwAxeVSNI8xJiG2UXM7vGMEALhuoLpUrF/rkhnIboz5CvFcVsTTwKuPyw4vbbEWcjLwxkHeN4UeL5LqDzE+dASxZKm1NjRkmQBD/8cfgzUDTzfF2TzkGJX02vD4iql14bTvsEYi3h7O+N8aDGD5fTaIoRDoDzaeqCterpmwFqwFoTjUBUdyzcpxliCyENs7vao1Ee3A9IXHLc10ncZjeX9r2vSPMRxHPKVIl/F4MDxpebqZkqah4j5ZczQj3z4bc3p0PL2do5KfeKJz+PnA7unM45wqE6a8vQDNJkGHLc1X/9+RRxeanQ7sLnbESpJW/VUJ83/RYnPxc8TTvuGxWXM9qGkrQdGY1m+SfkPwuNuYHgctpwAAAAASUVORK5CYII=);
+  --t-gside:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACWElEQVR42l2SP2/aYBDGf9jGcf6BHaLgVkI1VB0rEGyRkFCzsGTsUnXga3SolKWfKFOHSkiRKnWJgKaVKsVgiSq22wQbCsEYCB2oLdKb7r177u557t5E4/3xangXICUFwmCBdrTD8C4gnVGYjEIAkrKIrIiEwZLd1BY/rz20ox3m4RIB4GH5wG5KRhAFkrKE8nUKwHg4Qz1cAwFm0wXzcIGsRA0XCJNRyM73GUlZIvwHABjeBajm+p2URSajkPThNrOmx3g4I6oTi3L6LFM8Yfj5iq3BA/epBJK7QPq1bnSbmKNcBcwORPjyB0PXmNsBgj3H0DWEajHPvntJtZinUa+w1ZlSLeYxdA1D19B6a/rb3wIyxRMAqsU8kUl918dyPHJZFdMeYOgaAJbjxaA41v7Evq7Rd30MXaNWKpD4+OHtqtnqxuBU+ZTR5TkAtVIBgGar+8jPZVX6rk8uqyLmMntnEdjQNe5vfpDeUxhNAizHY7la0TFt9ncVvPGU0SRgNAnIZVUAhMhptrqY9oC+68dsLMej7/qx5s3cRbtH3/XXO8hlVS7avUfJTe2bhf9LETYXVSsVYimNeoVcVsVyvDhuOR6mPcC0B6TKp/RdH/HNq5dn0YTlaoU3nlJ+8ZRmq0t6T2GiV5DGN3jjKUIiQce0eaZr/L7uYDkeiXevj1eW41Et5uPNAjx/csDmdf63SIoQfYyIRfc2pO/6mPYgbhbJiP5GrVSIpQjRTSNQcnkfb/+i3aNWKtCoV2i2uvE1NplJkdOoVx5NTZVPMS7PMe1BDN6UGA39C1IuRUmN/3bLAAAAAElFTkSuQmCC);
+  --t-dirt:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAB/ElEQVR42l2Sv2vbQBiGHzsuOMQ/pHaQ2iLqqHQsEfZWMIhOXjx2KRn8b3TLkr8oU4aCi7sVguWhUMjZAkFOoq2kunZsCkYdzB2ybzp9353ee5/vrdxeXxZCpgBESQ6A77kc18I4o2Obuj+ezvE9lxPnWeOq3agzCRYYjVMAdkXBn5d9vn39gtE4xfdcmmd1luut/vlMSKb3ksrt9WUxns61ymjQQ32X1dQK4wxAn6sKmfLX6uJ7Lh3bRMhUH1JqjmUA4FgGHdtkNOhpi1WAZnKHkCm+5zIJFvQvzgG08iRYAPAdFwAhU12rRUlOGGc4loGQqQalXlGG9zv4TNM2iZKcjm3ie+4hA4BWd8jy7kZbUC8p7x3LIEpyHMvYT0Ed7tgmjw8/aDf2xMM4Y1cUzISkeVYnW21Yrrcs11vNpao24+kcIVM9d/X8KMk1k3JvEiyIknzPwLEMDaUMTXkvXzy2UlUNBUVZGQ16OJZBGGe6HsYZQqYImdLqDomSnJOP799eKYVdUZCtNnTfvGA8ndNu1FnbPWqrB7LVhmqlwkxIXtkmP+9nhHFG5dOHd0UYZ/QvzjVZgNfPnx4k8HgpK1VAXwaY//pHlOQHCVQ2jhMqZLqfggqT77k82T1q+pNgge+5OvfHCQWoqY3Kt1JtdYd07m505tU0VF+J/geMLz8uuJAzzAAAAABJRU5ErkJggg==);
+  --t-stone:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABAklEQVR42n2TqZIFIQxFz1Th0gKH4KP7KxFxCKLnia7kBapn4lhyt8DPfd+/pJpzYmYAiAhmxlqL67piL1eZcwJgZtGQL4lIrFU1wPxu8ea1Vhy6gswM0Frb2EXkARAReu9hodbKnBMRodYa+15OAFBccvae7QDUWgMonwMUZ3HGUyLAGGOztNYCoPf+KPDKLGOMsOV3PDwHnnPuIapqMFzXxRgjGk57kYGznAGeit7KzL7v4Ew7N/8HWFSV1lrIdamquvnOWW1j9Mfhvv6avZ/7SN1uORFzwvlPuKoctJlRMqKZbWDnw2mtbSPtvT8hnkynmlx5asD3L7yxvmXihN7zAUGn2wgBPbdCAAAAAElFTkSuQmCC);
+  --t-deep:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABNklEQVR42m2TrZLCMBRGz+5EdmKSmnVgwhOgqlbyRrxpaorDJDEZ/K5gvswtEEOHud9Pz02/rtfrXymF1hr21NoBSOkw/tNMrZ0YPQAu50ytnd4fAHg/7Yxaa4QQdmIb4kIIhBCY55lSyi5p2+70/mDb7jtzhQG4db2NOq8p3k/E6EcAMEI076zba0WJJZSJxLV23OXyC0DOeQyrvprZdhZ2Sgec3C2obbvj/fQG7BNspxXaYe8nUjrswH5iA/Atsa37WlWrjNGPZJk5PWhVx+PPENoLZre1W2NKB1pr6Ne2WdfbmyBGT4ye0+n0NAAGwFr7eHednPMQCqQCSilPAwuxtbaDp9VayPZCOdVUVdWVUOa9P/B+GjMD4rKcd44SWNGynAdQezvneeb705cnUHp3HdtKof8jEg3OfxSZoQAAAABJRU5ErkJggg==);
+  --px:"Pixelify Sans",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+html{scroll-behavior:smooth}
+body{margin:0;font:17px/1.6 var(--body);color:var(--ink);background:linear-gradient(#8fc3e3 0,var(--sky) 560px,var(--sky))}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+
+/* Chunky button, the one hard-edged thing on the page */
+.btn{display:inline-block;font:600 22px/1 var(--px);color:#fff;text-decoration:none;text-shadow:2px 2px 0 rgba(0,0,0,.35);
+  padding:15px 28px;background:var(--grass);border:3px solid #1c2b12;
+  box-shadow:inset -4px -4px 0 var(--grass-d),inset 4px 4px 0 var(--grass-l),5px 5px 0 #1c2b12;transition:transform .08s,box-shadow .08s}
+.btn:hover{background:#6bb544}
+.btn:active{transform:translate(3px,3px);box-shadow:inset -4px -4px 0 var(--grass-d),inset 4px 4px 0 var(--grass-l),2px 2px 0 #1c2b12}
+.btn{white-space:nowrap}
+.btn.sm{font-size:17px;padding:10px 18px;box-shadow:inset -3px -3px 0 var(--grass-d),inset 3px 3px 0 var(--grass-l),3px 3px 0 #1c2b12}
+.ground :focus-visible{outline-color:var(--cream)}
+
+/* Sky */
+.sky{position:relative;z-index:2}
+.sun{position:absolute;top:96px;right:7%;width:84px;height:84px;background:#ffe27a;box-shadow:0 0 0 14px rgba(255,226,122,.38),0 0 0 32px rgba(255,226,122,.18)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font:700 26px/1 var(--px)}
+.logo i{width:32px;height:32px;background:var(--t-gside) 0 0/32px 32px;image-rendering:pixelated;box-shadow:0 0 0 3px var(--ink)}
+.navr{display:flex;align-items:center;gap:22px}
+.tab{font:600 18px/1 var(--px);text-decoration:none;padding:6px 2px;border-bottom:3px solid transparent}
+.tab:hover,.tab[aria-current]{border-bottom-color:var(--ink)}
+.hero{padding:44px 0 48px;position:relative}
+h1{font:600 clamp(34px,8vw,96px)/1 var(--px);letter-spacing:-.01em;margin:0 0 26px}
+.hero p{max-width:34em;font-size:20px;margin:0 0 34px}
+.cta{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.cta a.link{font-weight:600;text-underline-offset:5px;text-decoration-thickness:2px}
+
+/* Editor window */
+.win{background:#1d1d1d;border:3px solid #0b1419;box-shadow:10px 10px 0 rgba(11,20,25,.3);color:#e0e0e0;font:12px/1.35 system-ui,-apple-system,sans-serif;overflow:hidden}
+.mb{height:30px;overflow:hidden;white-space:nowrap;background:#262626;border-bottom:1px solid #111;display:flex;align-items:center;gap:16px;padding:0 12px;color:#e0e0e0}
+.mb b{color:#fff;margin-right:4px}
+.mb .sp{flex:1}
+.mb .st{color:#4a90d9;font-size:11px}
+.ws{display:flex}
+.shelf{width:46px;background:#232323;border-right:1px solid #111;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 0}
+.shelf span{width:32px;height:32px;border-radius:4px;display:grid;place-items:center;color:#9a9a9a}
+.shelf span.on{background:#3b6cdb;color:#fff}
+.shelf svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.view{flex:1;min-width:0}
+.view canvas{display:block;width:100%;height:auto}
+.props{width:196px;background:#2b2b2b;border-left:1px solid #111;padding:12px 14px}
+.props h4{margin:0 0 8px;font-size:13px;color:#fff;font-weight:600}
+.props h4+dl{margin-bottom:16px}
+.props dl{margin:0}
+.props dl div{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;color:#9a9a9a}
+.props dd{margin:0;min-width:84px;background:#1a1a1a;border:1px solid #3d3d3d;border-radius:3px;padding:3px 8px;color:#e0e0e0;font-variant-numeric:tabular-nums}
+.tl{background:#232323;border-top:1px solid #111;padding:8px 0 10px}
+.ruler{display:flex;justify-content:space-between;margin:0 14px 6px 96px;font-size:10px;color:#777}
+.lanes{position:relative;margin:0 14px 0 96px}
+.lane{position:relative;height:22px;margin-bottom:4px;background:#1a1a1a;border-radius:3px}
+.lane::before{content:attr(data-n);position:absolute;left:-84px;top:4px;color:#9a9a9a}
+.lane b{position:absolute;top:6px;width:10px;height:10px;margin-left:-5px;background:#f4c04e;transform:rotate(45deg)}
+.ph{position:absolute;top:-4px;bottom:-2px;width:2px;margin-left:-1px;background:#4a90d9;z-index:1}
+.ph::before{content:"";position:absolute;top:0;left:-5px;width:12px;height:8px;background:#4a90d9}
+.clock{position:absolute;left:14px;top:8px;color:#4a90d9;font-variant-numeric:tabular-nums}
+.tl{position:relative}
+
+/* Underground */
+.ground,.end,footer,.ground::before{image-rendering:pixelated}
+.ground{position:relative;z-index:1;margin-top:-150px;padding:230px 0 0;color:var(--cream);
+  background:linear-gradient(rgba(24,14,8,.42),rgba(24,14,8,.42)),var(--t-dirt) 0 0/48px 48px}
+.ground::before{content:"";position:absolute;left:0;right:0;top:0;height:96px;
+  background:var(--t-grass) 0 0/48px 48px repeat-x,var(--t-gside) 0 48px/48px 48px repeat-x}
+.ground h2{font:600 clamp(32px,4.5vw,48px)/1.1 var(--px);margin:0 0 12px}
+.ground .lede{color:#efe2cb;text-shadow:1px 1px 0 rgba(0,0,0,.45);margin:0 0 44px;max-width:36em}
+dl.feat{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;margin:0}
+dl.feat div{border-top:1px solid rgba(246,236,216,.18);padding:20px 0 26px}
+dl.feat dt{text-shadow:2px 2px 0 rgba(0,0,0,.4);font:600 24px/1.2 var(--px);margin-bottom:6px}
+dl.feat dd{margin:0;color:#efe2cb;text-shadow:1px 1px 0 rgba(0,0,0,.45);max-width:30em}
+.end{margin-top:72px;background:linear-gradient(rgba(14,16,20,.5),rgba(14,16,20,.5)),var(--t-stone) 0 0/48px 48px;padding:64px 0;border-top:6px solid #1f2125}
+.end .wrap{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.end h2{margin:0 0 6px}
+.end p{margin:0;color:#d4d7dc}
+footer{background:linear-gradient(rgba(8,9,12,.45),rgba(8,9,12,.45)),var(--t-deep) 0 0/48px 48px;color:#dfe1e6;text-shadow:1px 1px 0 rgba(0,0,0,.6);font-size:14px;padding:26px 0;border-top:6px solid #0d0e11}
+
+@media(max-width:820px){
+  .mb span:nth-child(n+6){display:none}
+  .mb .sp{display:block}
+  .shelf,.props{display:none}
+  dl.feat{grid-template-columns:1fr}
+  .sun{width:48px;height:48px;top:90px;box-shadow:0 0 0 8px rgba(255,226,122,.38)}
+  .ground{margin-top:-90px;padding-top:150px}
+  .lane::before{left:-80px}
+  .ruler,.lanes{margin-left:88px}
+}
+.btn.grey{background:#8a8d91;color:#fff;box-shadow:inset -4px -4px 0 #5d6065,inset 4px 4px 0 #b4b7bb,5px 5px 0 #1d1f22;border-color:#1d1f22}
+.btn.off{cursor:default;opacity:.8;pointer-events:none}
+.btn.grey:hover{background:#9a9da1}
+.btn.grey:active{box-shadow:inset -4px -4px 0 #5d6065,inset 4px 4px 0 #b4b7bb,2px 2px 0 #1d1f22}
+.hero.sub{padding:44px 0 90px}
+.ground.flat{margin-top:0;padding-top:150px}
+.plans{display:grid;grid-template-columns:1fr 1.15fr;gap:32px;align-items:start}
+.plan{background:rgba(0,0,0,.34);border:3px solid rgba(0,0,0,.5);padding:32px}
+.plan.pro{background:rgba(0,0,0,.5);border-color:var(--grass);box-shadow:8px 8px 0 rgba(0,0,0,.35)}
+.plan h2{margin:0 0 4px}
+.plan .price{font:600 40px/1.1 var(--px);margin:0 0 4px}
+.plan .note{margin:0 0 22px;color:#efe2cb;text-shadow:1px 1px 0 rgba(0,0,0,.45)}
+.plan ul{list-style:none;margin:0 0 28px;padding:0}
+.plan li{padding:10px 0 10px 30px;position:relative;border-top:1px solid rgba(246,236,216,.16);color:#efe2cb;text-shadow:1px 1px 0 rgba(0,0,0,.45)}
+.plan li::before{content:"";position:absolute;left:4px;top:18px;width:12px;height:12px;background:var(--grass-l);box-shadow:0 0 0 2px #1c2b12}
+@media(max-width:820px){.plans{grid-template-columns:1fr}.plan{padding:24px}}
+</style></head><body>
+
+<div class="sky">
+  <div class="sun" aria-hidden="true"></div>
+  <nav><div class="wrap">
+    <a class="logo" href="index.html"><i aria-hidden="true"></i>Blockstudio</a>
+    <div class="navr"><a class="tab" href="premium.html" aria-current="page">Premium</a><a class="btn sm" href="editor.html">Open editor</a></div>
+  </div></nav>
+  <header class="hero sub"><div class="wrap">
+    <h1>Blockstudio<br>Premium</h1>
+    <p>The editor stays free. Premium is coming soon.</p>
+  </div></header>
+</div>
+
+<main class="ground flat">
+  <div class="wrap">
+    <div class="plans">
+      <section class="plan">
+        <h2>Free</h2>
+        <p class="price">0 kr</p>
+        <p class="note">Everything you need to build and animate a scene.</p>
+        <ul>
+          <li>Blocks, characters, mobs, entities and items</li>
+          <li>Timeline animation</li>
+          <li>Screenshots, video and Blender (.glb) export</li>
+          <li>Litematica and Replay Mod import</li>
+          <li>Autosave and project files</li>
+        </ul>
+        <a class="btn grey" href="editor.html">Open the editor</a>
+      </section>
+      <section class="plan pro">
+        <h2>Premium</h2>
+        <p class="price">Coming soon</p>
+        <p class="note">We're working on it. The free editor stays free.</p>
+        <span class="btn grey off" aria-disabled="true">Coming soon</span>
+      </section>
+    </div>
+  </div>
+  <div class="end">
+    <div class="wrap">
+      <div><h2>Not ready yet?</h2><p>The free editor has no time limit.</p></div>
+      <a class="btn" href="editor.html">Open the editor</a>
+    </div>
+  </div>
+</main>
+<footer><div class="wrap">Blockstudio is not affiliated with Mojang or Microsoft. Minecraft is a trademark of Mojang Synergies AB.</div></footer>
+<script src="account.js" defer></script>
+</body></html>
